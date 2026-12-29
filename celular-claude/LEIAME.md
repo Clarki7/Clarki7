@@ -57,6 +57,23 @@ Isso já existe no Claude Code e se chama [Remote Control](https://code.claude.c
 
 O computador precisa ficar ligado, com o terminal aberto. Como o servidor do celular roda no computador, ele também funciona nessas sessões. Ao aprovar uma ação pelo próprio celular, o servidor traz de volta o app em que a ação ocorrerá.
 
+## Deixar o Claude sempre ligado no Termux
+
+Para quem roda o Claude Code no próprio celular, com Termux e Ubuntu (`proot-distro`). O script religa o Claude quando ele cai ou quando o celular reinicia.
+
+Você precisa do app [Termux:Boot](https://f-droid.org/packages/com.termux.boot/), aberto uma vez, e do `tmux` e do `curl` dentro do Ubuntu. No Termux, na linha `~ $`:
+
+```bash
+bash termux/sempre-online.sh
+```
+
+| Comando | O que faz |
+|:--|:--|
+| `claude-on` | Liga o Claude, se preciso, e mostra a sessão |
+| `claude-off` | Desliga até o próximo `claude-on` ou até o celular reiniciar |
+
+O registro de quedas fica em `~/.claude-sempre/registro.log`. A cópia dos arquivos alterados fica em `~/.claude-sempre/copia-*`. O script mantém o processador do celular acordado, o que gasta mais bateria.
+
 ## Proteções
 
 - **Confirmação obrigatória.** Enviar, pagar, excluir, permitir, instalar, pressionar Enter, mexer nas configurações e tocar em pontos sem identificação passam por uma ferramenta que pede a sua aprovação toda vez, mesmo nos modos automáticos do Claude Code.
